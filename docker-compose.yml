@@ -1,0 +1,15 @@
+# The database for local development. The credentials match api/.env.example.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: omnimind
+      POSTGRES_PASSWORD: omnimind
+      POSTGRES_DB: omnimind
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+
+volumes:
+  db:
