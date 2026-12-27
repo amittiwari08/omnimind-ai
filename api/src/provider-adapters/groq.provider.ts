@@ -1,10 +1,8 @@
-
-import {
-  Injectable,
-  ServiceUnavailableException,
-} from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 
 import Groq from 'groq-sdk';
+
+import { ProviderError, toProviderError } from './provider.error.js';
 
 const GROQ_MODEL = 'openai/gpt-oss-20b';
 
@@ -20,9 +18,7 @@ export class GroqProvider {
     const apiKey = process.env.GROQ_API_KEY?.trim();
 
     if (!apiKey) {
-      throw new ServiceUnavailableException(
-        'Groq API key is not configured. Check api/.env.',
-      );
+      throw new ProviderError('not-configured');
     }
 
     this.client = new Groq({
@@ -118,12 +114,7 @@ Create an appropriate execution plan for this request.
                       },
                     },
 
-                    required: [
-                      'position',
-                      'title',
-                      'description',
-                      'stepType',
-                    ],
+                    required: ['position', 'title', 'description', 'stepType'],
                   },
                 },
               },
@@ -137,9 +128,7 @@ Create an appropriate execution plan for this request.
       const content = response.choices[0]?.message?.content;
 
       if (!content || typeof content !== 'string') {
-        throw new ServiceUnavailableException(
-          'Groq returned an empty planning response.',
-        );
+        throw new ProviderError('unavailable');
       }
 
       return {
@@ -147,13 +136,7 @@ Create an appropriate execution plan for this request.
         model: response.model,
       };
     } catch (error) {
-      if (error instanceof ServiceUnavailableException) {
-        throw error;
-      }
-
-      throw new ServiceUnavailableException(
-        'Groq planning request failed. Check provider availability, API quota and configuration.',
-      );
+      throw toProviderError(error);
     }
   }
 }
