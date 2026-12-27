@@ -1,7 +1,9 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
   Param,
   ParseIntPipe,
   ParseUUIDPipe,
@@ -28,6 +30,12 @@ export class TasksController {
   @Get(':id')
   getTask(@Param('id', ParseUUIDPipe) id: string) {
     return this.tasks.getTask(id);
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  deleteTask(@Param('id', ParseUUIDPipe) id: string) {
+    return this.tasks.deleteTask(id);
   }
 
   // Rule-based planning

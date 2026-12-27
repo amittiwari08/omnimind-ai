@@ -11,7 +11,7 @@ async function bootstrap() {
   // Allow the Next.js frontend to call our backend.
   app.enableCors({
     origin: 'http://localhost:3000',
-    methods: ['GET', 'POST', 'OPTIONS'],
+    methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type'],
   });
 

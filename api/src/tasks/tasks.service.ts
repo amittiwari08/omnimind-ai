@@ -54,6 +54,12 @@ export class TasksService {
     return task;
   }
 
+  // Plans and steps are removed with the task.
+  async deleteTask(id: string): Promise<void> {
+    await this.getTask(id);
+    await this.prisma.task.delete({ where: { id } });
+  }
+
   // Save a rule-based plan with its individual steps.
   async createPlan(taskId: string): Promise<TaskPlanRecord> {
     const task = await this.getTask(taskId);
