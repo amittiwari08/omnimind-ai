@@ -3,7 +3,13 @@ import type { TaskPlan } from "@/lib/types";
 import { StepCard } from "./step-card";
 import { Card, Notice } from "./ui";
 
-export function PlanView({ plan }: { plan: TaskPlan }) {
+export function PlanView({
+  taskId,
+  plan,
+}: {
+  taskId: string;
+  plan: TaskPlan;
+}) {
   const { done, total, percent } = progressOf(plan.steps);
 
   return (
@@ -37,7 +43,7 @@ export function PlanView({ plan }: { plan: TaskPlan }) {
       {plan.error && <Notice>{plan.error}</Notice>}
 
       {plan.steps.map((step) => (
-        <StepCard key={step.id} step={step} />
+        <StepCard key={step.id} taskId={taskId} step={step} />
       ))}
     </div>
   );

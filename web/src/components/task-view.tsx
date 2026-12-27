@@ -196,7 +196,7 @@ export function TaskView({ id }: { id: string }) {
             )}
           </div>
 
-          <PlanView plan={plan} />
+          <PlanView taskId={id} plan={plan} />
         </section>
       ) : (
         <Card>

@@ -1,9 +1,16 @@
 import { formatDuration, shortModel } from "@/lib/format";
 import type { TaskStep } from "@/lib/types";
 import { Markdown } from "./markdown";
+import { StepAttempts } from "./step-attempts";
 import { Badge, Card } from "./ui";
 
-export function StepCard({ step }: { step: TaskStep }) {
+export function StepCard({
+  taskId,
+  step,
+}: {
+  taskId: string;
+  step: TaskStep;
+}) {
   return (
     <Card>
       <div className="flex items-start gap-3">
@@ -41,6 +48,14 @@ export function StepCard({ step }: { step: TaskStep }) {
                 <Markdown>{step.output}</Markdown>
               </div>
             </details>
+          )}
+
+          {(step.status === "completed" || step.status === "failed") && (
+            <StepAttempts
+              key={step.completedAt}
+              taskId={taskId}
+              stepId={step.id}
+            />
           )}
         </div>
       </div>
