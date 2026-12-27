@@ -39,3 +39,5 @@ export interface TaskPlanRecord {
   updatedAt: Date;
   steps: TaskStepRecord[];
 }
+
+export type TaskPlanSummary = Omit<TaskPlanRecord, 'steps'>;

@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   Param,
+  ParseIntPipe,
   ParseUUIDPipe,
   Post,
 } from '@nestjs/common';
@@ -41,6 +42,19 @@ export class TasksController {
     @Param('id', ParseUUIDPipe) id: string,
   ): Promise<TaskPlanRecord> {
     return this.tasks.getLatestPlan(id);
+  }
+
+  @Get(':id/plans')
+  listPlans(@Param('id', ParseUUIDPipe) id: string) {
+    return this.tasks.listPlans(id);
+  }
+
+  @Get(':id/plans/:version')
+  getPlanVersion(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('version', ParseIntPipe) version: number,
+  ): Promise<TaskPlanRecord> {
+    return this.tasks.getPlanVersion(id, version);
   }
 
   // AI-powered planning using Groq

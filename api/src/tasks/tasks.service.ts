@@ -9,7 +9,11 @@ import type { TaskPlanDraft } from '../planner/planner.service.js';
 import { PlannerService } from '../planner/planner.service.js';
 import { PlanEvaluatorService } from '../planner/plan-evaluator.service.js';
 import { parseCreateTask } from './create-task.input.js';
-import type { TaskPlanRecord, TaskRecord } from './task.types.js';
+import type {
+  TaskPlanRecord,
+  TaskPlanSummary,
+  TaskRecord,
+} from './task.types.js';
 
 const PLAN_WITH_STEPS = {
   steps: { orderBy: { position: 'asc' as const } },
@@ -122,6 +126,34 @@ export class TasksService {
 
     if (!plan) {
       throw new NotFoundException(`No plan found for task ${taskId}`);
+    }
+
+    return plan;
+  }
+
+  // Every saved version, newest first, without the steps.
+  async listPlans(taskId: string): Promise<TaskPlanSummary[]> {
+    await this.getTask(taskId);
+
+    return this.prisma.taskPlan.findMany({
+      where: { taskId },
+      orderBy: { version: 'desc' },
+    });
+  }
+
+  async getPlanVersion(
+    taskId: string,
+    version: number,
+  ): Promise<TaskPlanRecord> {
+    const plan = await this.prisma.taskPlan.findFirst({
+      where: { taskId, version },
+      include: PLAN_WITH_STEPS,
+    });
+
+    if (!plan) {
+      throw new NotFoundException(
+        `Plan version ${version} was not found for task ${taskId}.`,
+      );
     }
 
     return plan;
