@@ -7,7 +7,8 @@ export type ProviderErrorKind =
   | 'rate-limit'
   | 'timeout'
   | 'unavailable'
-  | 'rejected';
+  | 'rejected'
+  | 'unreadable';
 
 const MESSAGES: Record<ProviderErrorKind, string> = {
   'not-configured': 'Groq API key is not configured. Check api/.env.',
@@ -16,6 +17,7 @@ const MESSAGES: Record<ProviderErrorKind, string> = {
   timeout: 'Groq did not answer in time.',
   unavailable: 'Groq is not reachable or returned an error.',
   rejected: 'Groq rejected the request.',
+  unreadable: 'The answer from Groq could not be read.',
 };
 
 export class ProviderError extends ServiceUnavailableException {
