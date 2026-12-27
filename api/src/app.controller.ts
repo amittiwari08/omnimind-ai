@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 
 import { AppService } from './app.service.js';
-import type { TaskPlanRecord } from './app.service.js';
+import type { TaskPlanRecord } from './tasks/task.types.js';
 
 @Controller()
 export class AppController {

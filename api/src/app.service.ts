@@ -8,48 +8,12 @@ import {
 import { PrismaService } from './prisma/prisma.service.js';
 import { PlannerService } from './planner/planner.service.js';
 import { PlanEvaluatorService } from './planner/plan-evaluator.service.js';
-
-const ALLOWED_TASK_TYPES = [
-  'website',
-  'research',
-  'coding',
-  'image',
-  'general',
-] as const;
-
-type TaskType = (typeof ALLOWED_TASK_TYPES)[number];
-
-export interface TaskRecord {
-  id: string;
-  input: string;
-  taskType: string;
-  status: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-export interface TaskStepRecord {
-  id: string;
-  planId: string;
-  position: number;
-  title: string;
-  description: string;
-  stepType: string;
-  status: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-export interface TaskPlanRecord {
-  id: string;
-  taskId: string;
-  version: number;
-  summary: string;
-  status: string;
-  createdAt: Date;
-  updatedAt: Date;
-  steps: TaskStepRecord[];
-}
+import { TASK_TYPES } from './tasks/task.types.js';
+import type {
+  TaskPlanRecord,
+  TaskRecord,
+  TaskType,
+} from './tasks/task.types.js';
 
 @Injectable()
 export class AppService {
@@ -79,10 +43,10 @@ export class AppService {
 
     if (
       typeof requestedType !== 'string' ||
-      !ALLOWED_TASK_TYPES.includes(requestedType as TaskType)
+      !TASK_TYPES.includes(requestedType as TaskType)
     ) {
       throw new BadRequestException(
-        `taskType must be one of: ${ALLOWED_TASK_TYPES.join(', ')}`,
+        `taskType must be one of: ${TASK_TYPES.join(', ')}`,
       );
     }
 
