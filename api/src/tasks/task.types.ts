@@ -8,6 +8,17 @@ export const TASK_TYPES = [
 
 export type TaskType = (typeof TASK_TYPES)[number];
 
+export const TASK_STATUSES = [
+  'pending',
+  'planned',
+  'running',
+  'completed',
+  'failed',
+  'cancelled',
+] as const;
+
+export type TaskStatus = (typeof TASK_STATUSES)[number];
+
 export interface TaskRecord {
   id: string;
   input: string;

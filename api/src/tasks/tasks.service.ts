@@ -8,6 +8,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import type { TaskPlanDraft } from '../planner/planner.service.js';
 import { PlannerService } from '../planner/planner.service.js';
 import { PlanEvaluatorService } from '../planner/plan-evaluator.service.js';
+import type { ListTasksQuery } from './list-tasks.query.js';
 import { parseCreateTask } from './create-task.input.js';
 import type {
   TaskPlanRecord,
@@ -32,12 +33,19 @@ export class TasksService {
     return this.prisma.task.create({ data: parseCreateTask(payload) });
   }
 
-  // Retrieve all saved tasks.
-  async listTasks(): Promise<TaskRecord[]> {
+  // Newest first, with optional filters.
+  async listTasks(query: ListTasksQuery): Promise<TaskRecord[]> {
+    const { status, taskType, search, limit, offset } = query;
+
     return this.prisma.task.findMany({
-      orderBy: {
-        createdAt: 'desc',
+      where: {
+        status,
+        taskType,
+        input: search ? { contains: search, mode: 'insensitive' } : undefined,
       },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: limit,
+      skip: offset,
     });
   }
 

@@ -8,8 +8,10 @@ import {
   ParseIntPipe,
   ParseUUIDPipe,
   Post,
+  Query,
 } from '@nestjs/common';
 
+import { parseListTasks } from './list-tasks.query.js';
 import { TasksService } from './tasks.service.js';
 import type { TaskPlanRecord } from './task.types.js';
 
@@ -23,8 +25,8 @@ export class TasksController {
   }
 
   @Get()
-  listTasks() {
-    return this.tasks.listTasks();
+  listTasks(@Query() query: Record<string, unknown>) {
+    return this.tasks.listTasks(parseListTasks(query));
   }
 
   @Get(':id')
