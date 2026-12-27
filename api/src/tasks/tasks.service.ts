@@ -10,15 +10,12 @@ import { PlannerService } from '../planner/planner.service.js';
 import { PlanEvaluatorService } from '../planner/plan-evaluator.service.js';
 import type { ListTasksQuery } from './list-tasks.query.js';
 import { parseCreateTask } from './create-task.input.js';
+import { PLAN_WITH_STEPS } from './plan-query.js';
 import type {
   TaskPlanRecord,
   TaskPlanSummary,
   TaskRecord,
 } from './task.types.js';
-
-const PLAN_WITH_STEPS = {
-  steps: { orderBy: { position: 'asc' as const } },
-};
 
 @Injectable()
 export class TasksService {
