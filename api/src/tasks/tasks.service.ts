@@ -5,10 +5,15 @@ import {
 } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service.js';
+import type { TaskPlanDraft } from '../planner/planner.service.js';
 import { PlannerService } from '../planner/planner.service.js';
 import { PlanEvaluatorService } from '../planner/plan-evaluator.service.js';
 import { parseCreateTask } from './create-task.input.js';
 import type { TaskPlanRecord, TaskRecord } from './task.types.js';
+
+const PLAN_WITH_STEPS = {
+  steps: { orderBy: { position: 'asc' as const } },
+};
 
 @Injectable()
 export class TasksService {
@@ -49,60 +54,16 @@ export class TasksService {
   async createPlan(taskId: string): Promise<TaskPlanRecord> {
     const task = await this.getTask(taskId);
 
-    const draft = this.planner.createDraft(task.input, task.taskType);
-
-    return this.prisma.$transaction(async (tx) => {
-      const latestPlan = await tx.taskPlan.findFirst({
-        where: { taskId },
-        orderBy: { version: 'desc' },
-        select: { version: true },
-      });
-
-      const nextVersion = (latestPlan?.version ?? 0) + 1;
-
-      const savedPlan = await tx.taskPlan.create({
-        data: {
-          taskId,
-          version: nextVersion,
-          summary: draft.summary,
-          status: 'draft',
-
-          steps: {
-            create: draft.steps.map((step) => ({
-              position: step.position,
-              title: step.title,
-              description: step.description,
-              stepType: step.stepType,
-            })),
-          },
-        },
-        include: {
-          steps: {
-            orderBy: {
-              position: 'asc',
-            },
-          },
-        },
-      });
-
-      await tx.task.update({
-        where: { id: taskId },
-        data: { status: 'planned' },
-      });
-
-      return savedPlan;
-    });
+    return this.savePlan(
+      taskId,
+      this.planner.createDraft(task.input, task.taskType),
+    );
   }
 
   // Generate, evaluate and save an AI-powered plan.
   async createAiPlan(taskId: string): Promise<TaskPlanRecord> {
-    // Step 1: Retrieve the original user task.
     const task = await this.getTask(taskId);
-
-    // Step 2: Generate a structured plan using Groq.
     const draft = await this.planner.createAiDraft(task.input, task.taskType);
-
-    // Step 3: Evaluate the generated plan before saving.
     const evaluation = this.planEvaluator.evaluate(draft);
 
     // Reject invalid plans instead of saving them.
@@ -113,48 +74,37 @@ export class TasksService {
       });
     }
 
-    // Step 4: Save the evaluated plan and all its steps atomically.
+    return this.savePlan(taskId, draft);
+  }
+
+  private async savePlan(
+    taskId: string,
+    draft: TaskPlanDraft,
+  ): Promise<TaskPlanRecord> {
     return this.prisma.$transaction(async (tx) => {
+      // Updating the task first locks its row, so two plans requested at the
+      // same time get consecutive versions instead of colliding.
+      await tx.task.update({
+        where: { id: taskId },
+        data: { status: 'planned' },
+      });
+
       const latestPlan = await tx.taskPlan.findFirst({
         where: { taskId },
         orderBy: { version: 'desc' },
         select: { version: true },
       });
 
-      const nextVersion = (latestPlan?.version ?? 0) + 1;
-
-      const savedPlan = await tx.taskPlan.create({
+      return tx.taskPlan.create({
         data: {
           taskId,
-          version: nextVersion,
+          version: (latestPlan?.version ?? 0) + 1,
           summary: draft.summary,
           status: 'draft',
-
-          steps: {
-            create: draft.steps.map((step) => ({
-              position: step.position,
-              title: step.title,
-              description: step.description,
-              stepType: step.stepType,
-            })),
-          },
+          steps: { create: draft.steps },
         },
-        include: {
-          steps: {
-            orderBy: {
-              position: 'asc',
-            },
-          },
-        },
+        include: PLAN_WITH_STEPS,
       });
-
-      // Update the task only after its plan has been saved.
-      await tx.task.update({
-        where: { id: taskId },
-        data: { status: 'planned' },
-      });
-
-      return savedPlan;
     });
   }
 
@@ -167,13 +117,7 @@ export class TasksService {
       orderBy: {
         version: 'desc',
       },
-      include: {
-        steps: {
-          orderBy: {
-            position: 'asc',
-          },
-        },
-      },
+      include: PLAN_WITH_STEPS,
     });
 
     if (!plan) {
