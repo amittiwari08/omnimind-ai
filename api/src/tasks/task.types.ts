@@ -46,6 +46,7 @@ export interface TaskPlanRecord {
   version: number;
   summary: string;
   status: string;
+  source: string;
   createdAt: Date;
   updatedAt: Date;
   steps: TaskStepRecord[];

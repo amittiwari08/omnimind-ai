@@ -40,6 +40,7 @@ export type TaskPlanMinAggregateOutputType = {
   version: number | null
   summary: string | null
   status: string | null
+  source: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +51,7 @@ export type TaskPlanMaxAggregateOutputType = {
   version: number | null
   summary: string | null
   status: string | null
+  source: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -60,6 +62,7 @@ export type TaskPlanCountAggregateOutputType = {
   version: number
   summary: number
   status: number
+  source: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -80,6 +83,7 @@ export type TaskPlanMinAggregateInputType = {
   version?: true
   summary?: true
   status?: true
+  source?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -90,6 +94,7 @@ export type TaskPlanMaxAggregateInputType = {
   version?: true
   summary?: true
   status?: true
+  source?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +105,7 @@ export type TaskPlanCountAggregateInputType = {
   version?: true
   summary?: true
   status?: true
+  source?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -197,6 +203,7 @@ export type TaskPlanGroupByOutputType = {
   version: number
   summary: string
   status: string
+  source: string
   createdAt: Date
   updatedAt: Date
   _count: TaskPlanCountAggregateOutputType | null
@@ -230,6 +237,7 @@ export type TaskPlanWhereInput = {
   version?: Prisma.IntFilter<"TaskPlan"> | number
   summary?: Prisma.StringFilter<"TaskPlan"> | string
   status?: Prisma.StringFilter<"TaskPlan"> | string
+  source?: Prisma.StringFilter<"TaskPlan"> | string
   createdAt?: Prisma.DateTimeFilter<"TaskPlan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TaskPlan"> | Date | string
   task?: Prisma.XOR<Prisma.TaskScalarRelationFilter, Prisma.TaskWhereInput>
@@ -242,6 +250,7 @@ export type TaskPlanOrderByWithRelationInput = {
   version?: Prisma.SortOrder
   summary?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  source?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   task?: Prisma.TaskOrderByWithRelationInput
@@ -258,6 +267,7 @@ export type TaskPlanWhereUniqueInput = Prisma.AtLeast<{
   version?: Prisma.IntFilter<"TaskPlan"> | number
   summary?: Prisma.StringFilter<"TaskPlan"> | string
   status?: Prisma.StringFilter<"TaskPlan"> | string
+  source?: Prisma.StringFilter<"TaskPlan"> | string
   createdAt?: Prisma.DateTimeFilter<"TaskPlan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TaskPlan"> | Date | string
   task?: Prisma.XOR<Prisma.TaskScalarRelationFilter, Prisma.TaskWhereInput>
@@ -270,6 +280,7 @@ export type TaskPlanOrderByWithAggregationInput = {
   version?: Prisma.SortOrder
   summary?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  source?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.TaskPlanCountOrderByAggregateInput
@@ -288,6 +299,7 @@ export type TaskPlanScalarWhereWithAggregatesInput = {
   version?: Prisma.IntWithAggregatesFilter<"TaskPlan"> | number
   summary?: Prisma.StringWithAggregatesFilter<"TaskPlan"> | string
   status?: Prisma.StringWithAggregatesFilter<"TaskPlan"> | string
+  source?: Prisma.StringWithAggregatesFilter<"TaskPlan"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TaskPlan"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TaskPlan"> | Date | string
 }
@@ -297,6 +309,7 @@ export type TaskPlanCreateInput = {
   version?: number
   summary: string
   status?: string
+  source?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   task: Prisma.TaskCreateNestedOneWithoutPlansInput
@@ -309,6 +322,7 @@ export type TaskPlanUncheckedCreateInput = {
   version?: number
   summary: string
   status?: string
+  source?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   steps?: Prisma.TaskStepUncheckedCreateNestedManyWithoutPlanInput
@@ -319,6 +333,7 @@ export type TaskPlanUpdateInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   summary?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   task?: Prisma.TaskUpdateOneRequiredWithoutPlansNestedInput
@@ -331,6 +346,7 @@ export type TaskPlanUncheckedUpdateInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   summary?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   steps?: Prisma.TaskStepUncheckedUpdateManyWithoutPlanNestedInput
@@ -342,6 +358,7 @@ export type TaskPlanCreateManyInput = {
   version?: number
   summary: string
   status?: string
+  source?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -351,6 +368,7 @@ export type TaskPlanUpdateManyMutationInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   summary?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -361,6 +379,7 @@ export type TaskPlanUncheckedUpdateManyInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   summary?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -386,6 +405,7 @@ export type TaskPlanCountOrderByAggregateInput = {
   version?: Prisma.SortOrder
   summary?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  source?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -400,6 +420,7 @@ export type TaskPlanMaxOrderByAggregateInput = {
   version?: Prisma.SortOrder
   summary?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  source?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -410,6 +431,7 @@ export type TaskPlanMinOrderByAggregateInput = {
   version?: Prisma.SortOrder
   summary?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  source?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -492,6 +514,7 @@ export type TaskPlanCreateWithoutTaskInput = {
   version?: number
   summary: string
   status?: string
+  source?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   steps?: Prisma.TaskStepCreateNestedManyWithoutPlanInput
@@ -502,6 +525,7 @@ export type TaskPlanUncheckedCreateWithoutTaskInput = {
   version?: number
   summary: string
   status?: string
+  source?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   steps?: Prisma.TaskStepUncheckedCreateNestedManyWithoutPlanInput
@@ -542,6 +566,7 @@ export type TaskPlanScalarWhereInput = {
   version?: Prisma.IntFilter<"TaskPlan"> | number
   summary?: Prisma.StringFilter<"TaskPlan"> | string
   status?: Prisma.StringFilter<"TaskPlan"> | string
+  source?: Prisma.StringFilter<"TaskPlan"> | string
   createdAt?: Prisma.DateTimeFilter<"TaskPlan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TaskPlan"> | Date | string
 }
@@ -551,6 +576,7 @@ export type TaskPlanCreateWithoutStepsInput = {
   version?: number
   summary: string
   status?: string
+  source?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   task: Prisma.TaskCreateNestedOneWithoutPlansInput
@@ -562,6 +588,7 @@ export type TaskPlanUncheckedCreateWithoutStepsInput = {
   version?: number
   summary: string
   status?: string
+  source?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -587,6 +614,7 @@ export type TaskPlanUpdateWithoutStepsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   summary?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   task?: Prisma.TaskUpdateOneRequiredWithoutPlansNestedInput
@@ -598,6 +626,7 @@ export type TaskPlanUncheckedUpdateWithoutStepsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   summary?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -607,6 +636,7 @@ export type TaskPlanCreateManyTaskInput = {
   version?: number
   summary: string
   status?: string
+  source?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -616,6 +646,7 @@ export type TaskPlanUpdateWithoutTaskInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   summary?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   steps?: Prisma.TaskStepUpdateManyWithoutPlanNestedInput
@@ -626,6 +657,7 @@ export type TaskPlanUncheckedUpdateWithoutTaskInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   summary?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   steps?: Prisma.TaskStepUncheckedUpdateManyWithoutPlanNestedInput
@@ -636,6 +668,7 @@ export type TaskPlanUncheckedUpdateManyWithoutTaskInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   summary?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -677,6 +710,7 @@ export type TaskPlanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   version?: boolean
   summary?: boolean
   status?: boolean
+  source?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   task?: boolean | Prisma.TaskDefaultArgs<ExtArgs>
@@ -690,6 +724,7 @@ export type TaskPlanSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   version?: boolean
   summary?: boolean
   status?: boolean
+  source?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   task?: boolean | Prisma.TaskDefaultArgs<ExtArgs>
@@ -701,6 +736,7 @@ export type TaskPlanSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   version?: boolean
   summary?: boolean
   status?: boolean
+  source?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   task?: boolean | Prisma.TaskDefaultArgs<ExtArgs>
@@ -712,11 +748,12 @@ export type TaskPlanSelectScalar = {
   version?: boolean
   summary?: boolean
   status?: boolean
+  source?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TaskPlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "taskId" | "version" | "summary" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["taskPlan"]>
+export type TaskPlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "taskId" | "version" | "summary" | "status" | "source" | "createdAt" | "updatedAt", ExtArgs["result"]["taskPlan"]>
 export type TaskPlanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   task?: boolean | Prisma.TaskDefaultArgs<ExtArgs>
   steps?: boolean | Prisma.TaskPlan$stepsArgs<ExtArgs>
@@ -741,6 +778,7 @@ export type $TaskPlanPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     version: number
     summary: string
     status: string
+    source: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["taskPlan"]>
@@ -1173,6 +1211,7 @@ export interface TaskPlanFieldRefs {
   readonly version: Prisma.FieldRef<"TaskPlan", 'Int'>
   readonly summary: Prisma.FieldRef<"TaskPlan", 'String'>
   readonly status: Prisma.FieldRef<"TaskPlan", 'String'>
+  readonly source: Prisma.FieldRef<"TaskPlan", 'String'>
   readonly createdAt: Prisma.FieldRef<"TaskPlan", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"TaskPlan", 'DateTime'>
 }

@@ -75,6 +75,7 @@ export class TasksService {
     return this.savePlan(
       taskId,
       this.planner.createDraft(task.input, task.taskType),
+      'rules',
     );
   }
 
@@ -92,12 +93,13 @@ export class TasksService {
       });
     }
 
-    return this.savePlan(taskId, draft);
+    return this.savePlan(taskId, draft, 'ai');
   }
 
   private async savePlan(
     taskId: string,
     draft: TaskPlanDraft,
+    source: 'ai' | 'rules',
   ): Promise<TaskPlanRecord> {
     return this.prisma.$transaction(async (tx) => {
       // Updating the task first locks its row, so two plans requested at the
@@ -119,6 +121,7 @@ export class TasksService {
           version: (latestPlan?.version ?? 0) + 1,
           summary: draft.summary,
           status: 'draft',
+          source,
           steps: { create: draft.steps },
         },
         include: PLAN_WITH_STEPS,

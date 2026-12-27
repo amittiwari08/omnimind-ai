@@ -698,6 +698,7 @@ export const TaskPlanScalarFieldEnum = {
   version: 'version',
   summary: 'summary',
   status: 'status',
+  source: 'source',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
