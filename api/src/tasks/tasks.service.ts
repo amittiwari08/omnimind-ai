@@ -4,14 +4,14 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 
-import { PrismaService } from './prisma/prisma.service.js';
-import { PlannerService } from './planner/planner.service.js';
-import { PlanEvaluatorService } from './planner/plan-evaluator.service.js';
-import { parseCreateTask } from './tasks/create-task.input.js';
-import type { TaskPlanRecord, TaskRecord } from './tasks/task.types.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { PlannerService } from '../planner/planner.service.js';
+import { PlanEvaluatorService } from '../planner/plan-evaluator.service.js';
+import { parseCreateTask } from './create-task.input.js';
+import type { TaskPlanRecord, TaskRecord } from './task.types.js';
 
 @Injectable()
-export class AppService {
+export class TasksService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly planner: PlannerService,
