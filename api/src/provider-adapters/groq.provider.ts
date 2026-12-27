@@ -1,159 +1,84 @@
-
-import {
-  Injectable,
-  ServiceUnavailableException,
-} from '@nestjs/common';
-
+import { Injectable } from '@nestjs/common';
 import Groq from 'groq-sdk';
 
-const GROQ_MODEL = 'openai/gpt-oss-20b';
+import { ProviderError, toProviderError } from './provider.error.js';
+
+export interface CompletionRequest {
+  model: string;
+  system: string;
+  user: string;
+  maxTokens: number;
+  temperature?: number;
+  reasoningEffort?: 'low' | 'medium' | 'high';
+  // When given, the answer must be JSON that matches this schema.
+  schema?: { name: string; schema: Record<string, unknown> };
+  signal?: AbortSignal;
+}
+
+export interface Completion {
+  content: string;
+  model: string;
+  // The model ran out of tokens before it finished.
+  truncated: boolean;
+}
 
 @Injectable()
 export class GroqProvider {
   private client: Groq | null = null;
 
+  isConfigured(): boolean {
+    return Boolean(process.env.GROQ_API_KEY?.trim());
+  }
+
   private getClient(): Groq {
-    if (this.client) {
-      return this.client;
+    if (!this.isConfigured()) {
+      throw new ProviderError('not-configured');
     }
 
-    const apiKey = process.env.GROQ_API_KEY?.trim();
-
-    if (!apiKey) {
-      throw new ServiceUnavailableException(
-        'Groq API key is not configured. Check api/.env.',
-      );
-    }
-
-    this.client = new Groq({
-      apiKey,
-      timeout: 30_000,
+    this.client ??= new Groq({
+      apiKey: process.env.GROQ_API_KEY?.trim(),
+      timeout: 60_000,
       maxRetries: 0,
     });
 
     return this.client;
   }
 
-  async generateTaskPlan(
-    input: string,
-    taskType: string,
-  ): Promise<{ content: string; model: string }> {
+  async complete(request: CompletionRequest): Promise<Completion> {
     const client = this.getClient();
 
     try {
-      const response = await client.chat.completions.create({
-        model: GROQ_MODEL,
-
-        messages: [
-          {
-            role: 'system',
-            content: `
-You are OmniMind AI's task planning engine.
-
-Your job is to understand the user's goal and create
-a practical, detailed and logically ordered execution plan.
-
-Rules:
-1. Understand the actual user's request.
-2. Divide the goal into meaningful subtasks.
-3. Make each step specific and actionable.
-4. Respect dependencies between steps through their order.
-5. Include verification and final delivery steps.
-6. Do not invent user information.
-7. Do not claim that any task has been executed.
-8. Return only the structured plan requested by the JSON schema.
-            `.trim(),
-          },
-          {
-            role: 'user',
-            content: `
-User request:
-${input}
-
-Task category:
-${taskType}
-
-Create an appropriate execution plan for this request.
-            `.trim(),
-          },
-        ],
-
-        temperature: 0.2,
-        max_completion_tokens: 2500,
-
-        response_format: {
-          type: 'json_schema',
-          json_schema: {
-            name: 'omnimind_task_plan',
-            strict: true,
-
-            schema: {
-              type: 'object',
-              additionalProperties: false,
-
-              properties: {
-                summary: {
-                  type: 'string',
-                },
-
-                steps: {
-                  type: 'array',
-
-                  items: {
-                    type: 'object',
-                    additionalProperties: false,
-
-                    properties: {
-                      position: {
-                        type: 'integer',
-                      },
-                      title: {
-                        type: 'string',
-                      },
-                      description: {
-                        type: 'string',
-                      },
-                      stepType: {
-                        type: 'string',
-                      },
-                    },
-
-                    required: [
-                      'position',
-                      'title',
-                      'description',
-                      'stepType',
-                    ],
-                  },
-                },
-              },
-
-              required: ['summary', 'steps'],
-            },
+      const response = await client.chat.completions.create(
+        {
+          model: request.model,
+          messages: [
+            { role: 'system', content: request.system },
+            { role: 'user', content: request.user },
+          ],
+          temperature: request.temperature ?? 0.2,
+          max_completion_tokens: request.maxTokens,
+          reasoning_effort: request.reasoningEffort,
+          response_format: request.schema && {
+            type: 'json_schema',
+            json_schema: { ...request.schema, strict: true },
           },
         },
-      });
-
-      const content = response.choices[0]?.message?.content;
-
-      if (!content || typeof content !== 'string') {
-        throw new ServiceUnavailableException(
-          'Groq returned an empty planning response.',
-        );
-      }
-
-      return {
-        content,
-        model: response.model,
-      };
-    } catch (error) {
-      if (error instanceof ServiceUnavailableException) {
-        throw error;
-      }
-
-      throw new ServiceUnavailableException(
-        'Groq planning request failed. Check provider availability, API quota and configuration.',
+        { signal: request.signal },
       );
+
+      const choice = response.choices[0];
+      const truncated = choice?.finish_reason === 'length';
+      const content = choice?.message?.content ?? '';
+
+      if (!content && !truncated) {
+        throw new ProviderError('unavailable');
+      }
+
+      return { content, model: response.model, truncated };
+    } catch (error) {
+      // A cancelled run is not a provider failure.
+      request.signal?.throwIfAborted();
+      throw toProviderError(error);
     }
   }
 }

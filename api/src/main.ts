@@ -1,16 +1,24 @@
 import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
-import { AppModule, ObserveInstrument } from './app.module.js';
+import { AppModule } from './app.module.js';
+import { observeInstrument } from './observe.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
-    instrument: ObserveInstrument,
+    instrument: observeInstrument,
   });
+
+  // Lets running tasks close properly on Ctrl+C or a container stop.
+  app.enableShutdownHooks();
+
+  const webOrigins = (process.env.WEB_ORIGIN ?? 'http://localhost:3000')
+    .split(',')
+    .map((origin) => origin.trim());
 
   // Allow the Next.js frontend to call our backend.
   app.enableCors({
-    origin: 'http://localhost:3000',
-    methods: ['GET', 'POST', 'OPTIONS'],
+    origin: webOrigins,
+    methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type'],
   });
 
