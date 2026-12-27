@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   ApiError,
   cancelTask,
   createPlan,
+  deleteTask,
   executeTask,
   getPlan,
   getTask,
@@ -23,12 +25,14 @@ const OFFLINE_MS = 5000;
 type Data = { task: Task; plans: PlanSummary[]; plan: TaskPlan | null };
 
 export function TaskView({ id }: { id: string }) {
+  const router = useRouter();
   const [data, setData] = useState<Data | null>(null);
   // null follows the latest version.
   const [version, setVersion] = useState<number | null>(null);
   const [refresh, setRefresh] = useState(0);
   const [loadError, setLoadError] = useState("");
   const [actionError, setActionError] = useState("");
+  const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
 
   useEffect(() => {
@@ -77,6 +81,19 @@ export function TaskView({ id }: { id: string }) {
     } finally {
       setBusy(null);
       setRefresh((count) => count + 1);
+    }
+  }
+
+  async function remove() {
+    setBusy("delete");
+
+    try {
+      await deleteTask(id);
+      router.replace("/");
+    } catch (error) {
+      setActionError(messageOf(error));
+      setConfirming(false);
+      setBusy(null);
     }
   }
 
@@ -188,6 +205,29 @@ export function TaskView({ id }: { id: string }) {
             Let AI write one for this goal, or start from a template.
           </p>
         </Card>
+      )}
+
+      {!running && (
+        <footer className="flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
+          {confirming ? (
+            <>
+              <p className="text-sm text-slate-300">
+                Delete this task with all plans and results? This cannot be
+                undone.
+              </p>
+              <Button
+                variant="danger"
+                disabled={busy !== null}
+                onClick={remove}
+              >
+                Delete
+              </Button>
+              <Button onClick={() => setConfirming(false)}>Keep it</Button>
+            </>
+          ) : (
+            <Button onClick={() => setConfirming(true)}>Delete task</Button>
+          )}
+        </footer>
       )}
     </div>
   );
