@@ -19,4 +19,10 @@ export class ExecutionController {
   execute(@Param('id', ParseUUIDPipe) id: string): Promise<TaskPlanRecord> {
     return this.execution.start(id);
   }
+
+  @Post('cancel')
+  @HttpCode(204)
+  cancel(@Param('id', ParseUUIDPipe) id: string): Promise<void> {
+    return this.execution.cancel(id);
+  }
 }

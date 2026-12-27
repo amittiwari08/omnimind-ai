@@ -13,12 +13,18 @@ import type { TaskPlanRecord, TaskRecord } from '../tasks/task.types.js';
 import type { FinishedStep } from './step-prompt.js';
 import { StepRunnerService } from './step-runner.service.js';
 
-type Outcome = 'completed' | 'failed';
+type Outcome = 'completed' | 'failed' | 'cancelled';
+
+interface ActiveRun {
+  controller: AbortController;
+  done: Promise<void>;
+}
 
 // Runs plans in the background of this process, one step at a time.
 @Injectable()
 export class ExecutionService {
   private readonly logger = new Logger(ExecutionService.name);
+  private readonly active = new Map<string, ActiveRun>();
 
   constructor(
     private readonly prisma: PrismaService,
@@ -34,9 +40,25 @@ export class ExecutionService {
 
     const { task, plan } = await this.claim(taskId);
 
-    void this.runPlan(task, plan);
+    const controller = new AbortController();
+    const done = this.runPlan(task, plan, controller.signal).finally(() =>
+      this.active.delete(taskId),
+    );
+    this.active.set(taskId, { controller, done });
 
     return plan;
+  }
+
+  // Stops the current model call and waits until the run is closed.
+  async cancel(taskId: string): Promise<void> {
+    const run = this.active.get(taskId);
+
+    if (!run) {
+      throw new ConflictException('This task is not running.');
+    }
+
+    run.controller.abort();
+    await run.done;
   }
 
   // Marks the task as running, so that only one run can hold it.
@@ -82,19 +104,28 @@ export class ExecutionService {
     });
   }
 
-  private async runPlan(task: TaskRecord, plan: TaskPlanRecord): Promise<void> {
-    const signal = new AbortController().signal;
-
+  private async runPlan(
+    task: TaskRecord,
+    plan: TaskPlanRecord,
+    signal: AbortSignal,
+  ): Promise<void> {
     try {
       const failure = await this.runSteps(task, plan, signal);
 
       await this.finish(plan, failure ? 'failed' : 'completed', failure);
     } catch (error) {
-      this.logger.error(`Run of task ${task.id} stopped`, error);
-      await this.finish(
-        plan,
-        'failed',
-        'The run stopped because of an internal error.',
+      if (!signal.aborted) {
+        this.logger.error(`Run of task ${task.id} stopped`, error);
+      }
+
+      await (
+        signal.aborted
+          ? this.finish(plan, 'cancelled', null)
+          : this.finish(
+              plan,
+              'failed',
+              'The run stopped because of an internal error.',
+            )
       ).catch((finishError: unknown) =>
         this.logger.error(`Could not close task ${task.id}`, finishError),
       );
