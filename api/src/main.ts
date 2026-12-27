@@ -11,9 +11,13 @@ async function bootstrap() {
   // Lets running tasks close properly on Ctrl+C or a container stop.
   app.enableShutdownHooks();
 
+  const webOrigins = (process.env.WEB_ORIGIN ?? 'http://localhost:3000')
+    .split(',')
+    .map((origin) => origin.trim());
+
   // Allow the Next.js frontend to call our backend.
   app.enableCors({
-    origin: 'http://localhost:3000',
+    origin: webOrigins,
     methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type'],
   });
