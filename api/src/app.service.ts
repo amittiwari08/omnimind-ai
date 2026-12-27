@@ -1,4 +1,3 @@
-
 import {
   BadGatewayException,
   BadRequestException,
@@ -60,10 +59,6 @@ export class AppService {
     private readonly planEvaluator: PlanEvaluatorService,
   ) {}
 
-  getHello(): string {
-    return 'Hello World!';
-  }
-
   // Create and save a new user task.
   async createTask(payload: unknown): Promise<TaskRecord> {
     if (
@@ -71,20 +66,13 @@ export class AppService {
       payload === null ||
       Array.isArray(payload)
     ) {
-      throw new BadRequestException(
-        'Request body must be a JSON object.',
-      );
+      throw new BadRequestException('Request body must be a JSON object.');
     }
 
     const body = payload as Record<string, unknown>;
 
-    if (
-      typeof body.input !== 'string' ||
-      body.input.trim().length === 0
-    ) {
-      throw new BadRequestException(
-        '"input" must be a non-empty string.',
-      );
+    if (typeof body.input !== 'string' || body.input.trim().length === 0) {
+      throw new BadRequestException('"input" must be a non-empty string.');
     }
 
     const requestedType = body.taskType ?? 'general';
@@ -122,9 +110,7 @@ export class AppService {
     });
 
     if (!task) {
-      throw new NotFoundException(
-        `Task ${id} was not found.`,
-      );
+      throw new NotFoundException(`Task ${id} was not found.`);
     }
 
     return task;
@@ -134,10 +120,7 @@ export class AppService {
   async createPlan(taskId: string): Promise<TaskPlanRecord> {
     const task = await this.getTask(taskId);
 
-    const draft = this.planner.createDraft(
-      task.input,
-      task.taskType,
-    );
+    const draft = this.planner.createDraft(task.input, task.taskType);
 
     return this.prisma.$transaction(async (tx) => {
       const latestPlan = await tx.taskPlan.findFirst({
@@ -188,10 +171,7 @@ export class AppService {
     const task = await this.getTask(taskId);
 
     // Step 2: Generate a structured plan using Groq.
-    const draft = await this.planner.createAiDraft(
-      task.input,
-      task.taskType,
-    );
+    const draft = await this.planner.createAiDraft(task.input, task.taskType);
 
     // Step 3: Evaluate the generated plan before saving.
     const evaluation = this.planEvaluator.evaluate(draft);
@@ -268,9 +248,7 @@ export class AppService {
     });
 
     if (!plan) {
-      throw new NotFoundException(
-        `No plan found for task ${taskId}`,
-      );
+      throw new NotFoundException(`No plan found for task ${taskId}`);
     }
 
     return plan;
