@@ -1,5 +1,6 @@
 import { BadGatewayException, Injectable } from '@nestjs/common';
 
+import { ModelSelectorService } from '../models/model-selector.service.js';
 import { planRequest } from './plan-prompt.js';
 import { PLAN_TEMPLATES } from './plan-templates.js';
 import { GroqProvider } from '../provider-adapters/groq.provider.js';
@@ -22,7 +23,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 @Injectable()
 export class PlannerService {
-  constructor(private readonly groqProvider: GroqProvider) {}
+  constructor(
+    private readonly groqProvider: GroqProvider,
+    private readonly models: ModelSelectorService,
+  ) {}
 
   // Rule-based planner: fixed templates, no API key needed.
   createDraft(input: string, taskType: string): TaskPlanDraft {
@@ -37,7 +41,7 @@ export class PlannerService {
   // AI-powered planner using Groq.
   async createAiDraft(input: string, taskType: string): Promise<TaskPlanDraft> {
     const response = await this.groqProvider.complete(
-      planRequest(input, taskType),
+      planRequest(this.models.forPlanning().id, input, taskType),
     );
 
     let parsed: unknown;

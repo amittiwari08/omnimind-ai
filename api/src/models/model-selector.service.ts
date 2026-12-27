@@ -57,6 +57,11 @@ export class ModelSelectorService {
     return candidates[(attempt - 1) % candidates.length];
   }
 
+  // Plans need strict JSON. The fast model is enough.
+  forPlanning(): ModelInfo {
+    return this.forReview('');
+  }
+
   // A model should not mark its own work when another one can.
   forReview(writerId: string): ModelInfo {
     const reviewers = this.available().filter((model) => model.strictJson);
@@ -69,7 +74,7 @@ export class ModelSelectorService {
 
     if (!reviewer) {
       throw new ServiceUnavailableException(
-        'No model that can review results is enabled. Check DISABLED_MODELS in api/.env.',
+        'No model that can plan or review is enabled. Check DISABLED_MODELS in api/.env.',
       );
     }
 

@@ -32,6 +32,13 @@ describe('ModelSelectorService', () => {
     }
   });
 
+  it('plans with the fast model, or the other strict one', () => {
+    expect(selector.forPlanning().id).toBe('openai/gpt-oss-20b');
+
+    vi.stubEnv('DISABLED_MODELS', 'openai/gpt-oss-20b');
+    expect(selector.forPlanning().id).toBe('openai/gpt-oss-120b');
+  });
+
   it('skips disabled models', () => {
     vi.stubEnv('DISABLED_MODELS', 'openai/gpt-oss-120b, x');
 

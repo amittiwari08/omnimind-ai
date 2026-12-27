@@ -1,3 +1,4 @@
+import { ModelSelectorService } from '../models/model-selector.service.js';
 import type { GroqProvider } from '../provider-adapters/groq.provider.js';
 import { TASK_TYPES } from '../tasks/task.types.js';
 import { PlanEvaluatorService } from './plan-evaluator.service.js';
@@ -6,9 +7,12 @@ import { PlannerService } from './planner.service.js';
 function plannerReturning(content: unknown) {
   const text = typeof content === 'string' ? content : JSON.stringify(content);
 
-  return new PlannerService({
-    complete: () => Promise.resolve({ content: text, model: 'test' }),
-  } as unknown as GroqProvider);
+  return new PlannerService(
+    {
+      complete: () => Promise.resolve({ content: text, model: 'test' }),
+    } as unknown as GroqProvider,
+    new ModelSelectorService(),
+  );
 }
 
 const step = (position: number, over = {}) => ({

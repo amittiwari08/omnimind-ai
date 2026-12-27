@@ -1,7 +1,5 @@
 import type { CompletionRequest } from '../provider-adapters/groq.provider.js';
 
-const PLANNER_MODEL = 'openai/gpt-oss-20b';
-
 const SYSTEM_PROMPT = `
 You are OmniMind AI's task planning engine.
 
@@ -43,11 +41,12 @@ const PLAN_SCHEMA = {
 };
 
 export function planRequest(
+  model: string,
   input: string,
   taskType: string,
 ): CompletionRequest {
   return {
-    model: PLANNER_MODEL,
+    model,
     system: SYSTEM_PROMPT,
     user: `
 User request:
