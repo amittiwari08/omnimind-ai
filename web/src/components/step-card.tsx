@@ -1,4 +1,6 @@
+import { formatDuration, shortModel } from "@/lib/format";
 import type { TaskStep } from "@/lib/types";
+import { Markdown } from "./markdown";
 import { Badge, Card } from "./ui";
 
 export function StepCard({ step }: { step: TaskStep }) {
@@ -20,6 +22,26 @@ export function StepCard({ step }: { step: TaskStep }) {
           <p className="mt-2 break-words text-sm leading-6 text-slate-400">
             {step.description}
           </p>
+
+          {step.model && step.startedAt && step.completedAt && (
+            <p className="mt-3 text-xs text-slate-400">
+              Done by {shortModel(step.model)} in{" "}
+              {formatDuration(
+                Date.parse(step.completedAt) - Date.parse(step.startedAt),
+              )}
+            </p>
+          )}
+
+          {step.output && (
+            <details className="mt-4">
+              <summary className="cursor-pointer text-sm font-medium text-violet-300">
+                Result
+              </summary>
+              <div className="mt-3">
+                <Markdown>{step.output}</Markdown>
+              </div>
+            </details>
+          )}
         </div>
       </div>
     </Card>
