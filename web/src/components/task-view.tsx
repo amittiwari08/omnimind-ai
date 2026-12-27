@@ -17,6 +17,7 @@ import {
 import { formatDate } from "@/lib/format";
 import type { PlanSummary, Task, TaskPlan } from "@/lib/types";
 import { PlanView } from "./plan-view";
+import { ResultActions } from "./result-actions";
 import { Badge, Button, Card, Notice } from "./ui";
 
 const RUNNING_MS = 1500;
@@ -171,6 +172,10 @@ export function TaskView({ id }: { id: string }) {
 
       {(actionError || loadError) && (
         <Notice>{actionError || loadError}</Notice>
+      )}
+
+      {task.status === "completed" && (
+        <ResultActions id={id} goal={task.input} />
       )}
 
       {plan ? (
