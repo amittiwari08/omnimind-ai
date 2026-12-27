@@ -1,4 +1,11 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Post,
+} from '@nestjs/common';
 
 import { TasksService } from './tasks.service.js';
 import type { TaskPlanRecord } from './task.types.js';
@@ -18,25 +25,29 @@ export class TasksController {
   }
 
   @Get(':id')
-  getTask(@Param('id') id: string) {
+  getTask(@Param('id', ParseUUIDPipe) id: string) {
     return this.tasks.getTask(id);
   }
 
   // Rule-based planning
   @Post(':id/plan')
-  createPlan(@Param('id') id: string): Promise<TaskPlanRecord> {
+  createPlan(@Param('id', ParseUUIDPipe) id: string): Promise<TaskPlanRecord> {
     return this.tasks.createPlan(id);
   }
 
   // Retrieve latest plan
   @Get(':id/plan')
-  getLatestPlan(@Param('id') id: string): Promise<TaskPlanRecord> {
+  getLatestPlan(
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<TaskPlanRecord> {
     return this.tasks.getLatestPlan(id);
   }
 
   // AI-powered planning using Groq
   @Post(':id/ai-plan')
-  createAiPlan(@Param('id') id: string): Promise<TaskPlanRecord> {
+  createAiPlan(
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<TaskPlanRecord> {
     return this.tasks.createAiPlan(id);
   }
 }
