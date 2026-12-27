@@ -1,5 +1,6 @@
 import {
   BadGatewayException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -62,7 +63,14 @@ export class TasksService {
   // Plans and steps are removed with the task.
   async deleteTask(id: string): Promise<void> {
     await this.getTask(id);
-    await this.prisma.task.delete({ where: { id } });
+
+    const { count } = await this.prisma.task.deleteMany({
+      where: { id, status: { not: 'running' } },
+    });
+
+    if (count === 0) {
+      throw new ConflictException('Stop the task before deleting it.');
+    }
   }
 
   // Save a rule-based plan with its individual steps.
@@ -101,10 +109,16 @@ export class TasksService {
     return this.prisma.$transaction(async (tx) => {
       // Updating the task first locks its row, so two plans requested at the
       // same time get consecutive versions instead of colliding.
-      await tx.task.update({
-        where: { id: taskId },
+      const { count } = await tx.task.updateMany({
+        where: { id: taskId, status: { not: 'running' } },
         data: { status: 'planned' },
       });
+
+      if (count === 0) {
+        throw new ConflictException(
+          'The task is running or was deleted, so its plan cannot change.',
+        );
+      }
 
       const latestPlan = await tx.taskPlan.findFirst({
         where: { taskId },
