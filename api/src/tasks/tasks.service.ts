@@ -186,4 +186,20 @@ export class TasksService {
 
     return plan;
   }
+
+  // Every try at a step, with its output and what the checks found.
+  async listAttempts(taskId: string, stepId: string) {
+    const step = await this.prisma.taskStep.findFirst({
+      where: { id: stepId, plan: { taskId } },
+      include: { attempts: { orderBy: { number: 'asc' } } },
+    });
+
+    if (!step) {
+      throw new NotFoundException(
+        `Step ${stepId} was not found for task ${taskId}.`,
+      );
+    }
+
+    return step.attempts;
+  }
 }

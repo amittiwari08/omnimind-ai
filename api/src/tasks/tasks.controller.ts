@@ -74,4 +74,12 @@ export class TasksController {
   ): Promise<TaskPlanRecord> {
     return this.tasks.createAiPlan(id);
   }
+
+  @Get(':id/steps/:stepId/attempts')
+  listAttempts(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('stepId', ParseUUIDPipe) stepId: string,
+  ) {
+    return this.tasks.listAttempts(id, stepId);
+  }
 }
