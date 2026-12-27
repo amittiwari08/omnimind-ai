@@ -5,7 +5,10 @@ import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { getHealth } from "@/lib/api";
 
-const LINKS = [{ href: "/", label: "Tasks" }];
+const LINKS = [
+  { href: "/", label: "Tasks" },
+  { href: "/models", label: "Models" },
+];
 
 function NavLinks() {
   const pathname = usePathname();
