@@ -8,6 +8,9 @@ async function bootstrap() {
     instrument: observeInstrument,
   });
 
+  // Lets running tasks close properly on Ctrl+C or a container stop.
+  app.enableShutdownHooks();
+
   // Allow the Next.js frontend to call our backend.
   app.enableCors({
     origin: 'http://localhost:3000',

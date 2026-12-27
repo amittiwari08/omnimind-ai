@@ -3,6 +3,8 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  type OnApplicationBootstrap,
+  type OnModuleDestroy,
 } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -22,7 +24,9 @@ interface ActiveRun {
 
 // Runs plans in the background of this process, one step at a time.
 @Injectable()
-export class ExecutionService {
+export class ExecutionService
+  implements OnApplicationBootstrap, OnModuleDestroy
+{
   private readonly logger = new Logger(ExecutionService.name);
   private readonly active = new Map<string, ActiveRun>();
 
@@ -31,6 +35,27 @@ export class ExecutionService {
     private readonly groq: GroqProvider,
     private readonly stepRunner: StepRunnerService,
   ) {}
+
+  // Runs live in this process, so any task still marked as running was cut off
+  // by a crash. Closing it lets the user continue.
+  async onApplicationBootstrap(): Promise<void> {
+    const interrupted = await this.prisma.taskPlan.findMany({
+      where: { status: 'running' },
+      select: { id: true, taskId: true },
+    });
+
+    for (const plan of interrupted) {
+      await this.finish(plan, 'failed', 'The API stopped during this run.');
+    }
+  }
+
+  // Close every run before the database connection goes away.
+  async onModuleDestroy(): Promise<void> {
+    const runs = [...this.active.values()];
+
+    runs.forEach((run) => run.controller.abort());
+    await Promise.all(runs.map((run) => run.done));
+  }
 
   // Starts the latest plan and returns without waiting for it to finish.
   async start(taskId: string): Promise<TaskPlanRecord> {
@@ -190,7 +215,7 @@ export class ExecutionService {
   }
 
   private async finish(
-    plan: TaskPlanRecord,
+    plan: { id: string; taskId: string },
     status: Outcome,
     error: string | null,
   ): Promise<void> {
