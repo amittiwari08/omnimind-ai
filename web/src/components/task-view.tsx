@@ -119,7 +119,10 @@ export function TaskView({ id }: { id: string }) {
 
   return (
     <div className="space-y-6">
-      <Link href="/" className="text-sm text-slate-400 hover:text-white">
+      <Link
+        href="/"
+        className="block w-fit text-sm text-slate-400 hover:text-white"
+      >
         ← All tasks
       </Link>
 
