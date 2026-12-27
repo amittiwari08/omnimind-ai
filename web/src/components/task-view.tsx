@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
+  ApiError,
+  cancelTask,
   createPlan,
+  executeTask,
   getPlan,
   getTask,
   listPlans,
@@ -13,6 +16,9 @@ import { formatDate } from "@/lib/format";
 import type { PlanSummary, Task, TaskPlan } from "@/lib/types";
 import { PlanView } from "./plan-view";
 import { Badge, Button, Card, Notice } from "./ui";
+
+const RUNNING_MS = 1500;
+const OFFLINE_MS = 5000;
 
 type Data = { task: Task; plans: PlanSummary[]; plan: TaskPlan | null };
 
@@ -27,6 +33,7 @@ export function TaskView({ id }: { id: string }) {
 
   useEffect(() => {
     let active = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
     async function load() {
       try {
@@ -37,8 +44,16 @@ export function TaskView({ id }: { id: string }) {
         if (!active) return;
         setData({ task, plans, plan });
         setLoadError("");
+
+        if (task.status === "running") timer = setTimeout(load, RUNNING_MS);
       } catch (error) {
-        if (active) setLoadError(messageOf(error));
+        if (!active) return;
+        setLoadError(messageOf(error));
+
+        // Keep trying while the API is away, not for a task that is gone.
+        if (error instanceof ApiError && error.status === 0) {
+          timer = setTimeout(load, OFFLINE_MS);
+        }
       }
     }
 
@@ -46,6 +61,7 @@ export function TaskView({ id }: { id: string }) {
 
     return () => {
       active = false;
+      clearTimeout(timer);
     };
   }, [id, version, refresh]);
 
@@ -73,6 +89,15 @@ export function TaskView({ id }: { id: string }) {
   }
 
   const { task, plans, plan } = data;
+  const running = task.status === "running";
+  const latest = plans[0];
+  // Only the latest version can run.
+  const canRun =
+    !running &&
+    latest !== undefined &&
+    latest.status !== "completed" &&
+    plan?.id === latest.id;
+  const started = plan?.steps.some((step) => step.status !== "pending");
 
   return (
     <div className="space-y-6">
@@ -94,15 +119,33 @@ export function TaskView({ id }: { id: string }) {
       </header>
 
       <div className="flex flex-wrap gap-2">
+        {running && (
+          <Button
+            variant="danger"
+            disabled={busy !== null}
+            onClick={() => act("cancel", () => cancelTask(id))}
+          >
+            {busy === "cancel" ? "Stopping..." : "Stop"}
+          </Button>
+        )}
+        {canRun && (
+          <Button
+            variant="primary"
+            disabled={busy !== null}
+            onClick={() => act("run", () => executeTask(id))}
+          >
+            {started ? "Continue the plan" : "Run the plan"}
+          </Button>
+        )}
         <Button
           variant={plan ? "secondary" : "primary"}
-          disabled={busy !== null}
+          disabled={busy !== null || running}
           onClick={() => act("ai", () => createPlan(id, "ai"))}
         >
           {busy === "ai" ? "Writing the plan..." : "Plan with AI"}
         </Button>
         <Button
-          disabled={busy !== null}
+          disabled={busy !== null || running}
           onClick={() => act("rules", () => createPlan(id, "rules"))}
         >
           Use a template plan
