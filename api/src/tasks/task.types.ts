@@ -36,6 +36,10 @@ export interface TaskStepRecord {
   description: string;
   stepType: string;
   status: string;
+  output: string | null;
+  model: string | null;
+  startedAt: Date | null;
+  completedAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -47,6 +51,7 @@ export interface TaskPlanRecord {
   summary: string;
   status: string;
   source: string;
+  error: string | null;
   createdAt: Date;
   updatedAt: Date;
   steps: TaskStepRecord[];

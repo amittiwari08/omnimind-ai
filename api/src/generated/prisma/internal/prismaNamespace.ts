@@ -399,7 +399,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Task: 'Task',
   TaskPlan: 'TaskPlan',
-  TaskStep: 'TaskStep'
+  TaskStep: 'TaskStep',
+  StepAttempt: 'StepAttempt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -415,7 +416,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "task" | "taskPlan" | "taskStep"
+    modelProps: "task" | "taskPlan" | "taskStep" | "stepAttempt"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -641,6 +642,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    StepAttempt: {
+      payload: Prisma.$StepAttemptPayload<ExtArgs>
+      fields: Prisma.StepAttemptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StepAttemptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepAttemptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StepAttemptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepAttemptPayload>
+        }
+        findFirst: {
+          args: Prisma.StepAttemptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepAttemptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StepAttemptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepAttemptPayload>
+        }
+        findMany: {
+          args: Prisma.StepAttemptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepAttemptPayload>[]
+        }
+        create: {
+          args: Prisma.StepAttemptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepAttemptPayload>
+        }
+        createMany: {
+          args: Prisma.StepAttemptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StepAttemptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepAttemptPayload>[]
+        }
+        delete: {
+          args: Prisma.StepAttemptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepAttemptPayload>
+        }
+        update: {
+          args: Prisma.StepAttemptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepAttemptPayload>
+        }
+        deleteMany: {
+          args: Prisma.StepAttemptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StepAttemptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StepAttemptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepAttemptPayload>[]
+        }
+        upsert: {
+          args: Prisma.StepAttemptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StepAttemptPayload>
+        }
+        aggregate: {
+          args: Prisma.StepAttemptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStepAttempt>
+        }
+        groupBy: {
+          args: Prisma.StepAttemptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StepAttemptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StepAttemptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StepAttemptCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -699,6 +774,7 @@ export const TaskPlanScalarFieldEnum = {
   summary: 'summary',
   status: 'status',
   source: 'source',
+  error: 'error',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -714,11 +790,32 @@ export const TaskStepScalarFieldEnum = {
   description: 'description',
   stepType: 'stepType',
   status: 'status',
+  output: 'output',
+  model: 'model',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type TaskStepScalarFieldEnum = (typeof TaskStepScalarFieldEnum)[keyof typeof TaskStepScalarFieldEnum]
+
+
+export const StepAttemptScalarFieldEnum = {
+  id: 'id',
+  stepId: 'stepId',
+  number: 'number',
+  status: 'status',
+  model: 'model',
+  reviewer: 'reviewer',
+  output: 'output',
+  score: 'score',
+  findings: 'findings',
+  durationMs: 'durationMs',
+  createdAt: 'createdAt'
+} as const
+
+export type StepAttemptScalarFieldEnum = (typeof StepAttemptScalarFieldEnum)[keyof typeof StepAttemptScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -735,6 +832,14 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
@@ -952,6 +1057,7 @@ export type GlobalOmitConfig = {
   task?: Prisma.TaskOmit
   taskPlan?: Prisma.TaskPlanOmit
   taskStep?: Prisma.TaskStepOmit
+  stepAttempt?: Prisma.StepAttemptOmit
 }
 
 /* Types for Logging */

@@ -42,6 +42,10 @@ export type TaskStepMinAggregateOutputType = {
   description: string | null
   stepType: string | null
   status: string | null
+  output: string | null
+  model: string | null
+  startedAt: Date | null
+  completedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,6 +58,10 @@ export type TaskStepMaxAggregateOutputType = {
   description: string | null
   stepType: string | null
   status: string | null
+  output: string | null
+  model: string | null
+  startedAt: Date | null
+  completedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -66,6 +74,10 @@ export type TaskStepCountAggregateOutputType = {
   description: number
   stepType: number
   status: number
+  output: number
+  model: number
+  startedAt: number
+  completedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -88,6 +100,10 @@ export type TaskStepMinAggregateInputType = {
   description?: true
   stepType?: true
   status?: true
+  output?: true
+  model?: true
+  startedAt?: true
+  completedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +116,10 @@ export type TaskStepMaxAggregateInputType = {
   description?: true
   stepType?: true
   status?: true
+  output?: true
+  model?: true
+  startedAt?: true
+  completedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -112,6 +132,10 @@ export type TaskStepCountAggregateInputType = {
   description?: true
   stepType?: true
   status?: true
+  output?: true
+  model?: true
+  startedAt?: true
+  completedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -211,6 +235,10 @@ export type TaskStepGroupByOutputType = {
   description: string
   stepType: string
   status: string
+  output: string | null
+  model: string | null
+  startedAt: Date | null
+  completedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: TaskStepCountAggregateOutputType | null
@@ -246,9 +274,14 @@ export type TaskStepWhereInput = {
   description?: Prisma.StringFilter<"TaskStep"> | string
   stepType?: Prisma.StringFilter<"TaskStep"> | string
   status?: Prisma.StringFilter<"TaskStep"> | string
+  output?: Prisma.StringNullableFilter<"TaskStep"> | string | null
+  model?: Prisma.StringNullableFilter<"TaskStep"> | string | null
+  startedAt?: Prisma.DateTimeNullableFilter<"TaskStep"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"TaskStep"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TaskStep"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TaskStep"> | Date | string
   plan?: Prisma.XOR<Prisma.TaskPlanScalarRelationFilter, Prisma.TaskPlanWhereInput>
+  attempts?: Prisma.StepAttemptListRelationFilter
 }
 
 export type TaskStepOrderByWithRelationInput = {
@@ -259,9 +292,14 @@ export type TaskStepOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   stepType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  output?: Prisma.SortOrderInput | Prisma.SortOrder
+  model?: Prisma.SortOrderInput | Prisma.SortOrder
+  startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   plan?: Prisma.TaskPlanOrderByWithRelationInput
+  attempts?: Prisma.StepAttemptOrderByRelationAggregateInput
 }
 
 export type TaskStepWhereUniqueInput = Prisma.AtLeast<{
@@ -276,9 +314,14 @@ export type TaskStepWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"TaskStep"> | string
   stepType?: Prisma.StringFilter<"TaskStep"> | string
   status?: Prisma.StringFilter<"TaskStep"> | string
+  output?: Prisma.StringNullableFilter<"TaskStep"> | string | null
+  model?: Prisma.StringNullableFilter<"TaskStep"> | string | null
+  startedAt?: Prisma.DateTimeNullableFilter<"TaskStep"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"TaskStep"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TaskStep"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TaskStep"> | Date | string
   plan?: Prisma.XOR<Prisma.TaskPlanScalarRelationFilter, Prisma.TaskPlanWhereInput>
+  attempts?: Prisma.StepAttemptListRelationFilter
 }, "id" | "planId_position">
 
 export type TaskStepOrderByWithAggregationInput = {
@@ -289,6 +332,10 @@ export type TaskStepOrderByWithAggregationInput = {
   description?: Prisma.SortOrder
   stepType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  output?: Prisma.SortOrderInput | Prisma.SortOrder
+  model?: Prisma.SortOrderInput | Prisma.SortOrder
+  startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.TaskStepCountOrderByAggregateInput
@@ -309,6 +356,10 @@ export type TaskStepScalarWhereWithAggregatesInput = {
   description?: Prisma.StringWithAggregatesFilter<"TaskStep"> | string
   stepType?: Prisma.StringWithAggregatesFilter<"TaskStep"> | string
   status?: Prisma.StringWithAggregatesFilter<"TaskStep"> | string
+  output?: Prisma.StringNullableWithAggregatesFilter<"TaskStep"> | string | null
+  model?: Prisma.StringNullableWithAggregatesFilter<"TaskStep"> | string | null
+  startedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TaskStep"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TaskStep"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TaskStep"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TaskStep"> | Date | string
 }
@@ -320,9 +371,14 @@ export type TaskStepCreateInput = {
   description: string
   stepType?: string
   status?: string
+  output?: string | null
+  model?: string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   plan: Prisma.TaskPlanCreateNestedOneWithoutStepsInput
+  attempts?: Prisma.StepAttemptCreateNestedManyWithoutStepInput
 }
 
 export type TaskStepUncheckedCreateInput = {
@@ -333,8 +389,13 @@ export type TaskStepUncheckedCreateInput = {
   description: string
   stepType?: string
   status?: string
+  output?: string | null
+  model?: string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  attempts?: Prisma.StepAttemptUncheckedCreateNestedManyWithoutStepInput
 }
 
 export type TaskStepUpdateInput = {
@@ -344,9 +405,14 @@ export type TaskStepUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   stepType?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  output?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   plan?: Prisma.TaskPlanUpdateOneRequiredWithoutStepsNestedInput
+  attempts?: Prisma.StepAttemptUpdateManyWithoutStepNestedInput
 }
 
 export type TaskStepUncheckedUpdateInput = {
@@ -357,8 +423,13 @@ export type TaskStepUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   stepType?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  output?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.StepAttemptUncheckedUpdateManyWithoutStepNestedInput
 }
 
 export type TaskStepCreateManyInput = {
@@ -369,6 +440,10 @@ export type TaskStepCreateManyInput = {
   description: string
   stepType?: string
   status?: string
+  output?: string | null
+  model?: string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -380,6 +455,10 @@ export type TaskStepUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   stepType?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  output?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -392,6 +471,10 @@ export type TaskStepUncheckedUpdateManyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   stepType?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  output?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -419,6 +502,10 @@ export type TaskStepCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   stepType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  output?: Prisma.SortOrder
+  model?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -435,6 +522,10 @@ export type TaskStepMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   stepType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  output?: Prisma.SortOrder
+  model?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -447,12 +538,21 @@ export type TaskStepMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   stepType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  output?: Prisma.SortOrder
+  model?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type TaskStepSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
+}
+
+export type TaskStepScalarRelationFilter = {
+  is?: Prisma.TaskStepWhereInput
+  isNot?: Prisma.TaskStepWhereInput
 }
 
 export type TaskStepCreateNestedManyWithoutPlanInput = {
@@ -497,6 +597,24 @@ export type TaskStepUncheckedUpdateManyWithoutPlanNestedInput = {
   deleteMany?: Prisma.TaskStepScalarWhereInput | Prisma.TaskStepScalarWhereInput[]
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type TaskStepCreateNestedOneWithoutAttemptsInput = {
+  create?: Prisma.XOR<Prisma.TaskStepCreateWithoutAttemptsInput, Prisma.TaskStepUncheckedCreateWithoutAttemptsInput>
+  connectOrCreate?: Prisma.TaskStepCreateOrConnectWithoutAttemptsInput
+  connect?: Prisma.TaskStepWhereUniqueInput
+}
+
+export type TaskStepUpdateOneRequiredWithoutAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskStepCreateWithoutAttemptsInput, Prisma.TaskStepUncheckedCreateWithoutAttemptsInput>
+  connectOrCreate?: Prisma.TaskStepCreateOrConnectWithoutAttemptsInput
+  upsert?: Prisma.TaskStepUpsertWithoutAttemptsInput
+  connect?: Prisma.TaskStepWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TaskStepUpdateToOneWithWhereWithoutAttemptsInput, Prisma.TaskStepUpdateWithoutAttemptsInput>, Prisma.TaskStepUncheckedUpdateWithoutAttemptsInput>
+}
+
 export type TaskStepCreateWithoutPlanInput = {
   id?: string
   position: number
@@ -504,8 +622,13 @@ export type TaskStepCreateWithoutPlanInput = {
   description: string
   stepType?: string
   status?: string
+  output?: string | null
+  model?: string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  attempts?: Prisma.StepAttemptCreateNestedManyWithoutStepInput
 }
 
 export type TaskStepUncheckedCreateWithoutPlanInput = {
@@ -515,8 +638,13 @@ export type TaskStepUncheckedCreateWithoutPlanInput = {
   description: string
   stepType?: string
   status?: string
+  output?: string | null
+  model?: string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  attempts?: Prisma.StepAttemptUncheckedCreateNestedManyWithoutStepInput
 }
 
 export type TaskStepCreateOrConnectWithoutPlanInput = {
@@ -556,8 +684,92 @@ export type TaskStepScalarWhereInput = {
   description?: Prisma.StringFilter<"TaskStep"> | string
   stepType?: Prisma.StringFilter<"TaskStep"> | string
   status?: Prisma.StringFilter<"TaskStep"> | string
+  output?: Prisma.StringNullableFilter<"TaskStep"> | string | null
+  model?: Prisma.StringNullableFilter<"TaskStep"> | string | null
+  startedAt?: Prisma.DateTimeNullableFilter<"TaskStep"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"TaskStep"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TaskStep"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TaskStep"> | Date | string
+}
+
+export type TaskStepCreateWithoutAttemptsInput = {
+  id?: string
+  position: number
+  title: string
+  description: string
+  stepType?: string
+  status?: string
+  output?: string | null
+  model?: string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  plan: Prisma.TaskPlanCreateNestedOneWithoutStepsInput
+}
+
+export type TaskStepUncheckedCreateWithoutAttemptsInput = {
+  id?: string
+  planId: string
+  position: number
+  title: string
+  description: string
+  stepType?: string
+  status?: string
+  output?: string | null
+  model?: string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TaskStepCreateOrConnectWithoutAttemptsInput = {
+  where: Prisma.TaskStepWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskStepCreateWithoutAttemptsInput, Prisma.TaskStepUncheckedCreateWithoutAttemptsInput>
+}
+
+export type TaskStepUpsertWithoutAttemptsInput = {
+  update: Prisma.XOR<Prisma.TaskStepUpdateWithoutAttemptsInput, Prisma.TaskStepUncheckedUpdateWithoutAttemptsInput>
+  create: Prisma.XOR<Prisma.TaskStepCreateWithoutAttemptsInput, Prisma.TaskStepUncheckedCreateWithoutAttemptsInput>
+  where?: Prisma.TaskStepWhereInput
+}
+
+export type TaskStepUpdateToOneWithWhereWithoutAttemptsInput = {
+  where?: Prisma.TaskStepWhereInput
+  data: Prisma.XOR<Prisma.TaskStepUpdateWithoutAttemptsInput, Prisma.TaskStepUncheckedUpdateWithoutAttemptsInput>
+}
+
+export type TaskStepUpdateWithoutAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  output?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plan?: Prisma.TaskPlanUpdateOneRequiredWithoutStepsNestedInput
+}
+
+export type TaskStepUncheckedUpdateWithoutAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  planId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  output?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type TaskStepCreateManyPlanInput = {
@@ -567,6 +779,10 @@ export type TaskStepCreateManyPlanInput = {
   description: string
   stepType?: string
   status?: string
+  output?: string | null
+  model?: string | null
+  startedAt?: Date | string | null
+  completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -578,8 +794,13 @@ export type TaskStepUpdateWithoutPlanInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   stepType?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  output?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.StepAttemptUpdateManyWithoutStepNestedInput
 }
 
 export type TaskStepUncheckedUpdateWithoutPlanInput = {
@@ -589,8 +810,13 @@ export type TaskStepUncheckedUpdateWithoutPlanInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   stepType?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  output?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.StepAttemptUncheckedUpdateManyWithoutStepNestedInput
 }
 
 export type TaskStepUncheckedUpdateManyWithoutPlanInput = {
@@ -600,10 +826,43 @@ export type TaskStepUncheckedUpdateManyWithoutPlanInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   stepType?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  output?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type TaskStepCountOutputType
+ */
+
+export type TaskStepCountOutputType = {
+  attempts: number
+}
+
+export type TaskStepCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  attempts?: boolean | TaskStepCountOutputTypeCountAttemptsArgs
+}
+
+/**
+ * TaskStepCountOutputType without action
+ */
+export type TaskStepCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskStepCountOutputType
+   */
+  select?: Prisma.TaskStepCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * TaskStepCountOutputType without action
+ */
+export type TaskStepCountOutputTypeCountAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StepAttemptWhereInput
+}
 
 
 export type TaskStepSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -614,9 +873,15 @@ export type TaskStepSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   description?: boolean
   stepType?: boolean
   status?: boolean
+  output?: boolean
+  model?: boolean
+  startedAt?: boolean
+  completedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   plan?: boolean | Prisma.TaskPlanDefaultArgs<ExtArgs>
+  attempts?: boolean | Prisma.TaskStep$attemptsArgs<ExtArgs>
+  _count?: boolean | Prisma.TaskStepCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["taskStep"]>
 
 export type TaskStepSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -627,6 +892,10 @@ export type TaskStepSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   description?: boolean
   stepType?: boolean
   status?: boolean
+  output?: boolean
+  model?: boolean
+  startedAt?: boolean
+  completedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   plan?: boolean | Prisma.TaskPlanDefaultArgs<ExtArgs>
@@ -640,6 +909,10 @@ export type TaskStepSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   description?: boolean
   stepType?: boolean
   status?: boolean
+  output?: boolean
+  model?: boolean
+  startedAt?: boolean
+  completedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   plan?: boolean | Prisma.TaskPlanDefaultArgs<ExtArgs>
@@ -653,13 +926,19 @@ export type TaskStepSelectScalar = {
   description?: boolean
   stepType?: boolean
   status?: boolean
+  output?: boolean
+  model?: boolean
+  startedAt?: boolean
+  completedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TaskStepOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "planId" | "position" | "title" | "description" | "stepType" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["taskStep"]>
+export type TaskStepOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "planId" | "position" | "title" | "description" | "stepType" | "status" | "output" | "model" | "startedAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["taskStep"]>
 export type TaskStepInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   plan?: boolean | Prisma.TaskPlanDefaultArgs<ExtArgs>
+  attempts?: boolean | Prisma.TaskStep$attemptsArgs<ExtArgs>
+  _count?: boolean | Prisma.TaskStepCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TaskStepIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   plan?: boolean | Prisma.TaskPlanDefaultArgs<ExtArgs>
@@ -672,6 +951,7 @@ export type $TaskStepPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   name: "TaskStep"
   objects: {
     plan: Prisma.$TaskPlanPayload<ExtArgs>
+    attempts: Prisma.$StepAttemptPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -681,6 +961,10 @@ export type $TaskStepPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     description: string
     stepType: string
     status: string
+    output: string | null
+    model: string | null
+    startedAt: Date | null
+    completedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["taskStep"]>
@@ -1078,6 +1362,7 @@ readonly fields: TaskStepFieldRefs;
 export interface Prisma__TaskStepClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   plan<T extends Prisma.TaskPlanDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TaskPlanDefaultArgs<ExtArgs>>): Prisma.Prisma__TaskPlanClient<runtime.Types.Result.GetResult<Prisma.$TaskPlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  attempts<T extends Prisma.TaskStep$attemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TaskStep$attemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StepAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1114,6 +1399,10 @@ export interface TaskStepFieldRefs {
   readonly description: Prisma.FieldRef<"TaskStep", 'String'>
   readonly stepType: Prisma.FieldRef<"TaskStep", 'String'>
   readonly status: Prisma.FieldRef<"TaskStep", 'String'>
+  readonly output: Prisma.FieldRef<"TaskStep", 'String'>
+  readonly model: Prisma.FieldRef<"TaskStep", 'String'>
+  readonly startedAt: Prisma.FieldRef<"TaskStep", 'DateTime'>
+  readonly completedAt: Prisma.FieldRef<"TaskStep", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"TaskStep", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"TaskStep", 'DateTime'>
 }
@@ -1514,6 +1803,30 @@ export type TaskStepDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many TaskSteps to delete.
    */
   limit?: number
+}
+
+/**
+ * TaskStep.attempts
+ */
+export type TaskStep$attemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StepAttempt
+   */
+  select?: Prisma.StepAttemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StepAttempt
+   */
+  omit?: Prisma.StepAttemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StepAttemptInclude<ExtArgs> | null
+  where?: Prisma.StepAttemptWhereInput
+  orderBy?: Prisma.StepAttemptOrderByWithRelationInput | Prisma.StepAttemptOrderByWithRelationInput[]
+  cursor?: Prisma.StepAttemptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StepAttemptScalarFieldEnum | Prisma.StepAttemptScalarFieldEnum[]
 }
 
 /**

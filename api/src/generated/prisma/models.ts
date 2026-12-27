@@ -11,4 +11,5 @@
 export type * from './models/Task.js'
 export type * from './models/TaskPlan.js'
 export type * from './models/TaskStep.js'
+export type * from './models/StepAttempt.js'
 export type * from './commonInputTypes.js'

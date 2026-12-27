@@ -32,3 +32,8 @@ export type TaskPlan = Prisma.TaskPlanModel
  * 
  */
 export type TaskStep = Prisma.TaskStepModel
+/**
+ * Model StepAttempt
+ * 
+ */
+export type StepAttempt = Prisma.StepAttemptModel

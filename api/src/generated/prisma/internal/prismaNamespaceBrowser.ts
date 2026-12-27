@@ -53,7 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Task: 'Task',
   TaskPlan: 'TaskPlan',
-  TaskStep: 'TaskStep'
+  TaskStep: 'TaskStep',
+  StepAttempt: 'StepAttempt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -91,6 +92,7 @@ export const TaskPlanScalarFieldEnum = {
   summary: 'summary',
   status: 'status',
   source: 'source',
+  error: 'error',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -106,11 +108,32 @@ export const TaskStepScalarFieldEnum = {
   description: 'description',
   stepType: 'stepType',
   status: 'status',
+  output: 'output',
+  model: 'model',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type TaskStepScalarFieldEnum = (typeof TaskStepScalarFieldEnum)[keyof typeof TaskStepScalarFieldEnum]
+
+
+export const StepAttemptScalarFieldEnum = {
+  id: 'id',
+  stepId: 'stepId',
+  number: 'number',
+  status: 'status',
+  model: 'model',
+  reviewer: 'reviewer',
+  output: 'output',
+  score: 'score',
+  findings: 'findings',
+  durationMs: 'durationMs',
+  createdAt: 'createdAt'
+} as const
+
+export type StepAttemptScalarFieldEnum = (typeof StepAttemptScalarFieldEnum)[keyof typeof StepAttemptScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -127,4 +150,12 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
