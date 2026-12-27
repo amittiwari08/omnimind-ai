@@ -1,5 +1,6 @@
 import { BadGatewayException, Injectable } from '@nestjs/common';
 
+import { planRequest } from './plan-prompt.js';
 import { PLAN_TEMPLATES } from './plan-templates.js';
 import { GroqProvider } from '../provider-adapters/groq.provider.js';
 
@@ -35,7 +36,9 @@ export class PlannerService {
 
   // AI-powered planner using Groq.
   async createAiDraft(input: string, taskType: string): Promise<TaskPlanDraft> {
-    const response = await this.groqProvider.generateTaskPlan(input, taskType);
+    const response = await this.groqProvider.complete(
+      planRequest(input, taskType),
+    );
 
     let parsed: unknown;
 

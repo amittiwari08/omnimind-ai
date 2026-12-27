@@ -7,7 +7,7 @@ function plannerReturning(content: unknown) {
   const text = typeof content === 'string' ? content : JSON.stringify(content);
 
   return new PlannerService({
-    generateTaskPlan: () => Promise.resolve({ content: text, model: 'test' }),
+    complete: () => Promise.resolve({ content: text, model: 'test' }),
   } as unknown as GroqProvider);
 }
 
