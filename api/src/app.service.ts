@@ -1,6 +1,5 @@
 import {
   BadGatewayException,
-  BadRequestException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -8,12 +7,8 @@ import {
 import { PrismaService } from './prisma/prisma.service.js';
 import { PlannerService } from './planner/planner.service.js';
 import { PlanEvaluatorService } from './planner/plan-evaluator.service.js';
-import { TASK_TYPES } from './tasks/task.types.js';
-import type {
-  TaskPlanRecord,
-  TaskRecord,
-  TaskType,
-} from './tasks/task.types.js';
+import { parseCreateTask } from './tasks/create-task.input.js';
+import type { TaskPlanRecord, TaskRecord } from './tasks/task.types.js';
 
 @Injectable()
 export class AppService {
@@ -25,37 +20,7 @@ export class AppService {
 
   // Create and save a new user task.
   async createTask(payload: unknown): Promise<TaskRecord> {
-    if (
-      typeof payload !== 'object' ||
-      payload === null ||
-      Array.isArray(payload)
-    ) {
-      throw new BadRequestException('Request body must be a JSON object.');
-    }
-
-    const body = payload as Record<string, unknown>;
-
-    if (typeof body.input !== 'string' || body.input.trim().length === 0) {
-      throw new BadRequestException('"input" must be a non-empty string.');
-    }
-
-    const requestedType = body.taskType ?? 'general';
-
-    if (
-      typeof requestedType !== 'string' ||
-      !TASK_TYPES.includes(requestedType as TaskType)
-    ) {
-      throw new BadRequestException(
-        `taskType must be one of: ${TASK_TYPES.join(', ')}`,
-      );
-    }
-
-    return this.prisma.task.create({
-      data: {
-        input: body.input.trim(),
-        taskType: requestedType,
-      },
-    });
+    return this.prisma.task.create({ data: parseCreateTask(payload) });
   }
 
   // Retrieve all saved tasks.
