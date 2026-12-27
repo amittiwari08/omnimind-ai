@@ -12,6 +12,7 @@ import { PlanEvaluatorService } from '../planner/plan-evaluator.service.js';
 import type { ListTasksQuery } from './list-tasks.query.js';
 import { parseCreateTask } from './create-task.input.js';
 import { PLAN_WITH_STEPS } from './plan-query.js';
+import { resultDocument } from './result-document.js';
 import type {
   TaskPlanRecord,
   TaskPlanSummary,
@@ -201,5 +202,21 @@ export class TasksService {
     }
 
     return step.attempts;
+  }
+
+  // The newest completed plan as one document, even if a newer draft exists.
+  async getResult(taskId: string) {
+    const task = await this.getTask(taskId);
+    const plan = await this.prisma.taskPlan.findFirst({
+      where: { taskId, status: 'completed' },
+      orderBy: { version: 'desc' },
+      include: PLAN_WITH_STEPS,
+    });
+
+    if (!plan) {
+      throw new NotFoundException('This task has no finished result yet.');
+    }
+
+    return { version: plan.version, markdown: resultDocument(task, plan) };
   }
 }

@@ -82,4 +82,9 @@ export class TasksController {
   ) {
     return this.tasks.listAttempts(id, stepId);
   }
+
+  @Get(':id/result')
+  getResult(@Param('id', ParseUUIDPipe) id: string) {
+    return this.tasks.getResult(id);
+  }
 }
