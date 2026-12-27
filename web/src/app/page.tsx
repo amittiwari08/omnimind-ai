@@ -302,13 +302,6 @@ export default function Home() {
     }
   }
 
-  function handleNewTask() {
-    setTaskInput("");
-    setNotice(null);
-
-    document.getElementById("task")?.focus();
-  }
-
   function closePlan() {
     setSelectedPlan(null);
     setPlanNotice(null);
@@ -322,105 +315,7 @@ export default function Home() {
   const totalSteps = selectedPlan?.steps.length ?? 0;
 
   return (
-    <main className="min-h-screen bg-[#090b10] text-slate-100">
-      <div className="flex min-h-screen">
-
-        {/* Sidebar */}
-        <aside className="hidden w-64 shrink-0 flex-col border-r border-white/10 bg-[#0d1017] p-5 md:flex">
-
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/15 text-xl font-bold text-violet-300 ring-1 ring-violet-400/30">
-              O
-            </div>
-
-            <div>
-              <h1 className="text-lg font-semibold tracking-tight">
-                OmniMind
-              </h1>
-              <p className="text-xs text-slate-500">
-                AI workspace
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleNewTask}
-            className="mt-10 flex items-center gap-3 rounded-xl bg-violet-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-400"
-          >
-            <span className="text-lg">+</span>
-            New task
-          </button>
-
-          <p className="mb-3 mt-9 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-            Workspace
-          </p>
-
-          <nav className="space-y-1">
-            <div className="flex items-center gap-3 rounded-lg bg-white/[0.07] px-3 py-3 text-sm text-white">
-              <span>⌂</span>
-              Overview
-            </div>
-
-            <button
-              type="button"
-              onClick={() =>
-                document
-                  .getElementById("recent-tasks")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-slate-400 transition hover:bg-white/[0.04] hover:text-white"
-            >
-              <span>◷</span>
-              Task history
-            </button>
-
-            <div className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-400">
-              <span>◇</span>
-              Capabilities
-            </div>
-
-            <div className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-400">
-              <span>⚙</span>
-              Settings
-            </div>
-          </nav>
-
-          <div className="mt-auto rounded-xl border border-white/10 bg-white/[0.03] p-4">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-amber-400" />
-              <span className="text-xs font-medium text-slate-300">
-                Development mode
-              </span>
-            </div>
-
-            <p className="mt-2 text-xs leading-5 text-slate-500">
-              Task management and planning API are connected.
-            </p>
-          </div>
-        </aside>
-
-        {/* Main content */}
-        <section className="min-w-0 flex-1">
-
-          <header className="flex h-[72px] items-center justify-between border-b border-white/10 px-5 sm:px-8">
-            <p className="text-sm text-slate-400">
-              Workspace / Overview
-            </p>
-
-            <div className="flex items-center gap-3">
-              <span className="rounded-full border border-amber-400/20 bg-amber-400/10 px-3 py-1.5 text-xs text-amber-300">
-                MVP · In progress
-              </span>
-
-              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sm font-medium">
-                A
-              </div>
-            </div>
-          </header>
-
-          <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
-
+    <div>
             {/* Hero */}
             <div className="max-w-3xl">
 
@@ -940,9 +835,6 @@ export default function Home() {
               OmniMind AI · Built incrementally with verifiable engineering.
             </footer>
 
-          </div>
-        </section>
-      </div>
-    </main>
+    </div>
   );
 }
